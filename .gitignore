@@ -1,0 +1,68 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Testing and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment and secrets (Gemini/API keys)
+.env
+.env.*
+*.env
+*.key
+*.pem
+secrets.*
+credentials.json
+
+# PyQt / Qt build artifacts
+*.pro.user
+*.qrc.depends
+*.moc
+*.obj
+*.o
+*.so
+*.dll
+*.dylib
+ui_*.py
+qrc_*.py
+moc_*.cpp
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Editor and IDE
+.vscode/
+.idea/
+
+# Local scratch documents (not versioned)
+tempdocs/
