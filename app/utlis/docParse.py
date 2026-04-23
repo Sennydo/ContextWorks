@@ -1,7 +1,7 @@
 import os
 from pypdf import PdfReader
 from pathlib import Path
-from googleCall import google_call, print_response
+from googleCall import GoogleCall
 
 class DocParse:
     def __init__(self):
@@ -26,13 +26,14 @@ class DocParse:
         return text
     
     def parse_md(self, md_path):
-        text = Path(md_path).read_text()
+        text = Path(md_path).read_text(encoding="utf-8")
         return text
 
 
-docParse = DocParse()
-context = docParse.return_context("sample.md")
-print(context)
+if __name__ == "__main__":
+    docParse = DocParse()
+    context = docParse.return_context("sample.md")
+    print(context)
 
-response = google_call("What am i trying to do here?", context)
-print(print_response(response))
+    response = google_call("What am i trying to do here?", context)
+    print(print_response(response))
