@@ -1,7 +1,7 @@
 import os
 from pypdf import PdfReader
 from pathlib import Path
-from googleCall import GoogleCall
+from .googleCall import GoogleCall
 
 class DocParse:
     def __init__(self):

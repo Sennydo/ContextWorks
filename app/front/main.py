@@ -1,3 +1,5 @@
+import sys
+
 from PyQt6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -8,8 +10,8 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6 import QtCore, QtGui, QtWidgets
-from components.addItem import AddItemWidget
-import sys
+
+from app.front.components.addItem import AddItemWidget
 
 class MainWindow(QMainWindow):
     def __init__(self):

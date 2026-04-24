@@ -56,7 +56,7 @@ class AddItemWidget(QWidget):
 
     def send_file_metadata_to_backend(self, metadata: dict):
         """Endpoint stub for future local backend handoff."""
-        from utlis.metadataHandle import handle_metadata
+        from app.utlis.metadataHandle import handle_metadata
 
         try:
             handle_metadata(metadata)

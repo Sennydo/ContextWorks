@@ -3,7 +3,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from docParse import DocParse
+from .docParse import DocParse
 
 
 class FileMetadata(BaseModel):

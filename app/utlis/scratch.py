@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from metadataHandle import handle_metadata
+from .metadataHandle import handle_metadata
 
 
 def _resolve_sample_path() -> Path:
