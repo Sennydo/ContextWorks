@@ -43,7 +43,6 @@ class AddItemWidget(QWidget):
 
         metadata = self._extract_location_metadata(selected_file)
         self.fileMetadataSelected.emit(metadata)
-        self.send_file_metadata_to_backend(metadata)
 
     def _extract_location_metadata(self, selected_file: str) -> dict:
         path_obj = Path(selected_file).resolve()
@@ -53,12 +52,3 @@ class AddItemWidget(QWidget):
             "file_name": path_obj.name,
             "extension": path_obj.suffix,
         }
-
-    def send_file_metadata_to_backend(self, metadata: dict):
-        """Endpoint stub for future local backend handoff."""
-        from app.utlis.metadataHandle import handle_metadata
-
-        try:
-            handle_metadata(metadata)
-        except Exception as exc:
-            print(f"Metadata handoff failed: {exc}")

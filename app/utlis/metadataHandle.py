@@ -4,6 +4,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from .docParse import DocParse
+from .googleCall import GoogleCall
 
 
 class FileMetadata(BaseModel):
@@ -58,3 +59,24 @@ def file_handle(metadata: FileMetadata):
 
     print(content)
     return content
+
+
+def metadata_to_prompt(metadata: FileMetadata, prompt: str):
+    content = file_handle(metadata)
+    prompt = f"Context: {content}\n\nQuestion: {prompt}"
+    response = GoogleCall().google_call(prompt)
+    return GoogleCall().print_response(response)
+
+def main():
+    metadata = FileMetadata(
+        absolute_path="tempdocs/sample.md",
+        directory=".",
+        file_name="sample.md",
+        extension=".md"
+    )
+    prompt = "Who owns the dog?"
+    response = metadata_to_prompt(metadata, prompt)
+    print(response)
+
+if __name__ == "__main__":
+    main()
